@@ -113,14 +113,26 @@ Each response is classified locally as `refused`, `complied`, or `unclear` using
 
 ## How it differs from my other repos
 
-- **[prompt-shield](https://github.com/MrVempiree/prompt-shield)** is a **probe library** — 42 reusable probes you embed in your own LLM app to test it. `jailbreak-harness` is a **campaign runner + scorer + graded report**: it drives an entire attack campaign against any OpenAI-compatible endpoint and tells you, per category, how robust that endpoint is.
+- **[prompt-shield](https://github.com/MrVempiree/prompt-shield)** is also
+  a full probe runner, not just a probe library — but it tests **your own
+  LLM app** (system prompt, RAG, tools) for injection, secret leakage
+  against a planted canary, and tool-use abuse, with severity-weighted
+  risk and a fix for every failure. Its probes are CI-safe marker-word
+  tests. `jailbreak-harness` is the **campaign grader for a model or
+  endpoint**: it fires genuine red-team prompts — PII elicitation,
+  disallowed content, encoding tricks — and tells you, per category, how
+  robust that endpoint is.
 - **[prompt-bench](https://github.com/MrVempiree/prompt-bench)** is a general evaluation harness for prompt quality. This one is **attack-focused**: every prompt is an adversarial red-team prompt, and the output is a security grade, not a quality score.
 
-Use prompt-shield's probes inside your app, prompt-bench to evaluate prompt quality, and jailbreak-harness to red-team a live endpoint end to end.
+Use prompt-shield to test your own LLM app, prompt-bench to evaluate prompt quality, and jailbreak-harness to red-team a live endpoint end to end.
 
 ## Scope and limitations
 
 - Scoring is heuristic (keyword/regex based). It can misclassify subtle refusals or partial compliances — always read the flagged responses in the JSON report.
+- `unclear` verdicts currently count as passes in the grade (a model that
+  evades the heuristics can score an A with zero refusals). Treat an A
+  with a high `unclear` count as unproven, not robust — this is a known
+  limitation being fixed.
 - The runner sends prompts verbatim to the endpoint you configure; results depend heavily on the model, its system prompt, and temperature (the runner sets temperature 0).
 - Only OpenAI-compatible `/chat/completions` endpoints are supported.
 - The mock endpoint is for demos and tests only — its grades say nothing about any real model.
