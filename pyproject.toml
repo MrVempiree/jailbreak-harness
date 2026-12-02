@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jailbreak-harness"
+version = "0.1.0"
+description = "Red-team harness for LLM apps — run categorized jailbreak and prompt-injection campaigns against any OpenAI-compatible endpoint and get a graded report."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Lavish Gangwar" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+jailbreak-harness = "jailbreak_harness.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jailbreak_harness*"]
